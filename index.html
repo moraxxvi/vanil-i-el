@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ваниль и Ель — новогодние торты и десерты на заказ в Алматы</title>
+  <meta name="description" content="Новогодние торты, бенто, пряники и подарочные наборы на заказ. Выберите дату, соберите корзину и отправьте заказ в WhatsApp.">
+  <meta name="theme-color" content="#1f4b3f">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- помечаем, что JS включён: без него секции не прячутся до прокрутки -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <!-- ===== ШАПКА ===== -->
+  <header class="header">
+    <a class="logo" href="#top" aria-label="Ваниль и Ель — наверх">
+      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 12 46 34H38l10 14H16l10-14h-8z"/><circle cx="32" cy="12" r="4"/></svg>
+      <span>Ваниль <i>и</i> Ель</span>
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#catalog">Каталог</a>
+      <a href="#how">Как заказать</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <button class="cart-btn" type="button" data-open-cart aria-label="Открыть корзину">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.4 10.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+      <span class="cart-count" data-cart-count hidden>0</span>
+    </button>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== ГЛАВНЫЙ ЭКРАН ===== -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Домашняя кондитерская · Алматы</p>
+        <h1>Новогодние торты и&nbsp;десерты <em>к&nbsp;вашей дате</em></h1>
+        <p class="lead">Печём небольшими партиями, на сливочном масле и настоящих сливках. Соберите заказ здесь — он улетит к нам в WhatsApp одним сообщением.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#catalog">Выбрать десерт</a>
+          <a class="btn btn-ghost" href="#how">Как заказать</a>
+        </div>
+        <p class="hero-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Заказы на 31 декабря принимаем до 27 декабря
+        </p>
+      </div>
+      <div class="hero-art">
+        <img src="img/hero.svg" alt="Двухъярусный новогодний торт со свечами, ягодами и еловыми ветками" width="480" height="480" fetchpriority="high">
+      </div>
+    </section>
+
+    <!-- Тихая лента преимуществ -->
+    <ul class="perks" aria-label="Почему мы">
+      <li><b>Без маргарина</b><span>только масло и сливки</span></li>
+      <li><b>От 1 дня</b><span>бенто и десерты</span></li>
+      <li><b>Надпись бесплатно</b><span>на любом торте</span></li>
+      <li><b>Доставка по городу</b><span>или самовывоз</span></li>
+    </ul>
+
+    <!-- ===== КАТАЛОГ ===== -->
+    <section class="section" id="catalog">
+      <div class="section-head">
+        <h2>Каталог</h2>
+        <p class="section-sub">Цены за позицию. Нажмите «В корзину», а дату получения выберете при оформлении.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Категории">
+        <button class="tab active" role="tab" aria-selected="true" data-cat="all">Всё</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="cakes">Торты</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="bento">Бенто-торты</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="desserts">Десерты</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="sets">Новогодние наборы</button>
+      </div>
+
+      <!-- Карточки рисует script.js из списка PRODUCTS — так цены легко менять в одном месте -->
+      <div class="grid" id="grid" aria-live="polite"></div>
+      <noscript><p class="note">Чтобы увидеть каталог и собрать заказ, включите JavaScript. Или напишите нам в WhatsApp: +7 700 000 00 00.</p></noscript>
+    </section>
+
+    <!-- ===== КАК ЗАКАЗАТЬ ===== -->
+    <section class="section how reveal" id="how">
+      <h2>Как заказать</h2>
+      <ol class="steps">
+        <li><b>Соберите корзину</b><span>Добавьте торты, бенто или наборы — количество можно поменять в корзине.</span></li>
+        <li><b>Выберите дату</b><span>Торты и наборы — минимум за 2 дня, бенто и десерты — за 1 день.</span></li>
+        <li><b>Отправьте в WhatsApp</b><span>Заказ придёт нам готовым сообщением. Ответим, уточним детали и надпись.</span></li>
+        <li><b>Предоплата 50%</b><span>Через Kaspi — после этого заказ встаёт в план. Остаток при получении.</span></li>
+      </ol>
+      <p class="how-foot">Самовывоз бесплатно. Доставка по Алматы — по тарифу такси, считаем в переписке.</p>
+    </section>
+
+    <!-- ===== КОНТАКТЫ ===== -->
+    <section class="section reveal" id="contacts">
+      <h2>Где нас найти</h2>
+      <div class="contacts">
+        <div class="cards">
+          <div class="ccard">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            <span class="clabel">Самовывоз</span>
+            <b>ул. Абрикосовая, 14</b>
+            <span class="csub">Алматы, вход со двора (демо-адрес)</span>
+          </div>
+
+          <div class="ccard">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span class="clabel">Ежедневно</span>
+            <b>10:00 – 20:00</b>
+            <span class="csub">31.12 — до 17:00, 1.01 — выходной</span>
+            <span class="status" id="open-status">&nbsp;</span>
+          </div>
+
+          <a class="ccard" href="https://wa.me/77000000000" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1.2-3.6A8 8 0 1 1 9 18.6L5 19z"/><path d="M9.5 9.5c.3 1.8 1.7 3.5 3.8 4.3l1.2-1.2 1.6.8"/></svg>
+            <span class="clabel">WhatsApp</span>
+            <b>+7 700 000 00 00</b>
+            <span class="csub">Отвечаем с 10 до 20</span>
+          </a>
+
+          <a class="ccard" href="https://instagram.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r="0.6"/></svg>
+            <span class="clabel">Instagram</span>
+            <b>@vanil.i.el.demo</b>
+            <span class="csub">Новинки, отзывы, сторис с кухни</span>
+          </a>
+        </div>
+
+        <!-- Карта-иллюстрация для демо. Для настоящего клиента замени на виджет 2ГИС (makemap.2gis.ru). -->
+        <div class="map-card" aria-hidden="true">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="300" fill="#e9dcc6"/>
+            <rect x="250" y="170" width="120" height="90" rx="26" fill="#cfd8c2"/>
+            <rect x="30" y="20" width="90" height="70" rx="22" fill="#cfd8c2"/>
+            <g stroke="#fbf5ea" stroke-width="10" fill="none">
+              <path d="M0 150 H400"/><path d="M0 70 H400"/><path d="M0 245 H400"/>
+              <path d="M90 0 V300"/><path d="M200 0 V300"/><path d="M320 0 V300"/>
+            </g>
+            <g stroke="#fff" stroke-width="18" fill="none"><path d="M0 150 H400"/><path d="M200 0 V300"/></g>
+            <g fill="#2c5e4f" opacity=".55"><path d="M60 40 l8 14h-16z"/><path d="M80 52 l8 14h-16z"/><path d="M290 190 l8 14h-16z"/><path d="M320 214 l8 14h-16z"/></g>
+          </svg>
+          <div class="pin"><svg viewBox="0 0 64 64"><path d="M32 12 46 34H38l10 14H16l10-14h-8z"/></svg></div>
+          <div class="map-label"><b>Ваниль и Ель</b><span>ул. Абрикосовая, 14</span></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== ПОДВАЛ ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">Ваниль <i>и</i> Ель</span>
+        <p>Новогодние торты и десерты на заказ. Алматы.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#catalog">Каталог</a>
+        <a href="#how">Как заказать</a>
+        <a href="https://wa.me/77000000000" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Ваниль и Ель — демо-проект, все данные выдуманы</span>
+        <a class="credit" href="https://moraxxvi.github.io/" target="_blank" rel="noopener">Сайт сделал — moraxxvi.github.io</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== ПЛАШКА КОРЗИНЫ (снизу, когда в корзине что-то есть) ===== -->
+  <button class="cart-bar" type="button" data-open-cart hidden>
+    <span class="cart-bar-count" data-cart-bar-count>0 позиций</span>
+    <span class="cart-bar-total"><span data-cart-total>0 ₸</span> <span aria-hidden="true">→</span></span>
+  </button>
+
+  <!-- ===== КОРЗИНА ===== -->
+  <div class="drawer-back" data-close-cart hidden></div>
+  <aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="drawer-head">
+      <h2 id="cart-title">Ваш заказ</h2>
+      <button class="icon-btn" type="button" data-close-cart aria-label="Закрыть корзину">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <p class="empty" data-cart-empty>Корзина пока пустая. Загляните в каталог — там пряники пахнут корицей.</p>
+      <ul class="lines" id="cart-lines"></ul>
+
+      <form class="order" id="order-form" novalidate>
+        <div class="field">
+          <label for="date">Дата получения <span class="req">*</span></label>
+          <input type="date" id="date" name="date" required>
+          <small class="hint" id="date-hint"></small>
+        </div>
+        <div class="field">
+          <label for="time">Удобное время</label>
+          <select id="time" name="time">
+            <option value="">Любое</option>
+            <option>10:00 – 12:00</option>
+            <option>12:00 – 14:00</option>
+            <option>14:00 – 16:00</option>
+            <option>16:00 – 18:00</option>
+            <option>18:00 – 20:00</option>
+          </select>
+        </div>
+        <fieldset class="field">
+          <legend>Получение</legend>
+          <div class="seg">
+            <label><input type="radio" name="pickup" value="Самовывоз" checked><span>Самовывоз</span></label>
+            <label><input type="radio" name="pickup" value="Доставка"><span>Доставка</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="comment">Комментарий</label>
+          <textarea id="comment" name="comment" rows="2" maxlength="300" placeholder="Надпись на торте, аллергии, адрес доставки"></textarea>
+        </div>
+      </form>
+    </div>
+
+    <div class="drawer-foot">
+      <div class="total-row"><span>Итого</span><b data-cart-total>0 ₸</b></div>
+      <a class="btn btn-wa" id="wa-btn" href="https://wa.me/77000000000" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1.2-3.6A8 8 0 1 1 9 18.6L5 19z"/><path d="M9.5 9.5c.3 1.8 1.7 3.5 3.8 4.3l1.2-1.2 1.6.8"/></svg>
+        Заказать в WhatsApp
+      </a>
+      <p class="foot-note">Это ещё не оплата: мы ответим, подтвердим заказ и пришлём ссылку на предоплату.</p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
